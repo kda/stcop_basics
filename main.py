@@ -4,6 +4,7 @@ from src.backend.PluginManager.ActionHolder import ActionHolder
 
 # Import actions
 from .actions.SimpleAction.SimpleAction import SimpleAction
+from .actions.PlayPauseImage.PlayPauseImage import PlayPauseImage
 
 class PluginTemplate(PluginBase):
     def __init__(self):
@@ -18,10 +19,18 @@ class PluginTemplate(PluginBase):
         )
         self.add_action_holder(self.simple_action_holder)
 
+        self.simple_action_holder = ActionHolder(
+            plugin_base = self,
+            action_base = PlayPauseImage,
+            action_id = "net_birdbrain_mpd::PlayPauseImage",
+            action_name = "Play Pause Image",
+        )
+        self.add_action_holder(self.simple_action_holder)
+
         # Register plugin
         self.register(
-            plugin_name = "Template",
-            github_repo = "https://github.com/StreamController/PluginTemplate",
-            plugin_version = "1.0.0",
+            plugin_name = "MPD",
+            github_repo = "https://github.com/kda/streamcontroller_plugin_mpd",
+            plugin_version = "0.1.0",
             app_version = "1.1.1-alpha"
         )
