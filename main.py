@@ -10,7 +10,7 @@ class PluginTemplate(PluginBase):
     def __init__(self):
         super().__init__()
 
-        ## Register actions
+        # Register actions
         self.simple_action_holder = ActionHolder(
             plugin_base = self,
             action_base = SimpleAction,
@@ -19,13 +19,13 @@ class PluginTemplate(PluginBase):
         )
         self.add_action_holder(self.simple_action_holder)
 
-        self.simple_action_holder = ActionHolder(
+        self.play_pause_image_holder = ActionHolder(
             plugin_base = self,
             action_base = PlayPauseImage,
             action_id = "net_birdbrain_mpd::PlayPauseImage",
             action_name = "Play Pause Image",
         )
-        self.add_action_holder(self.simple_action_holder)
+        self.add_action_holder(self.play_pause_image_holder)
 
         # Register plugin
         self.register(
